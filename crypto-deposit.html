@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Deposit | BlackRock</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'SourceSansPro', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background: #f8f9fa;
+            color: #333333;
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+
+        /* BlackRock Official Header */
+        .blackrock-header {
+            background: #ffffff;
+            border-bottom: 1px solid #e6e6e6;
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 20px;
+        }
+
+        .blackrock-logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, #000000 0%, #333333 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        .logo-text {
+            font-size: 26px;
+            font-weight: 700;
+            color: #000000;
+            letter-spacing: -0.8px;
+        }
+
+        .back-btn {
+            font-size: 16px;
+            color: #666666;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 8px 16px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-btn:hover {
+            color: #000000;
+            background: rgba(0,0,0,0.05);
+        }
+
+        /* Enhanced Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Page Header */
+        .page-header {
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .page-title {
+            font-size: 48px;
+            font-weight: 200;
+            color: #000000;
+            margin-bottom: 15px;
+            letter-spacing: -1.5px;
+        }
+
+        .page-subtitle {
+            font-size: 16px;
+            color: #666666;
+            margin-bottom: 40px;
+        }
+
+        /* Search Section */
+        .search-section {
+            margin-bottom: 40px;
+        }
+
+        .search-container {
+            position: relative;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 16px 20px 16px 50px;
+            font-size: 16px;
+            border: 2px solid #e6e6e6;
+            border-radius: 12px;
+            background: #ffffff;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .search-input:focus {
+            border-color: #272343;
+            box-shadow: 0 0 0 3px rgba(39, 35, 67, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #666666;
+            font-size: 18px;
+        }
+
+        /* Network Selector */
+        .network-selector {
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .network-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            border: 2px solid #e6e6e6;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 500;
+            color: #000000;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .network-btn:hover {
+            border-color: #272343;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .network-icon {
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, #272343 0%, #1A1A2E 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* Crypto List */
+        .crypto-section {
+            background: linear-gradient(135deg, #ffffff 0%, #fafbfc 100%);
+            border: 1px solid #e6e6e6;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+            margin-bottom: 40px;
+        }
+
+        .crypto-header {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 25px 40px;
+            border-bottom: 2px solid #e6e6e6;
+            position: relative;
+        }
+
+        .crypto-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 40px;
+            right: 40px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #272343, transparent);
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: #000000;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+        }
+
+        .section-subtitle {
+            font-size: 14px;
+            color: #666666;
+        }
+
+        .crypto-list {
+            padding: 0;
+        }
+
+        .crypto-item {
+            display: flex;
+            align-items: center;
+            padding: 30px 40px;
+            border-bottom: 1px solid #f0f1f2;
+            transition: all 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .crypto-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4px;
+            height: 0;
+            background: linear-gradient(180deg, #272343, #BAE8E8);
+            transition: height 0.3s ease;
+        }
+
+        .crypto-item:hover {
+            background: linear-gradient(135deg, #fafbfc 0%, #f0f1f2 100%);
+            transform: translateX(10px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+        }
+
+        .crypto-item:hover::before {
+            height: 60%;
+        }
+
+        .crypto-item:last-child {
+            border-bottom: none;
+        }
+
+        .crypto-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            color: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            flex-shrink: 0;
+        }
+
+        .btc-icon {
+            background: linear-gradient(135deg, #f7931a 0%, #ff9500 100%);
+        }
+
+        .bch-icon {
+            background: linear-gradient(135deg, #00d554 0%, #00c853 100%);
+        }
+
+        .crypto-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .crypto-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #000000;
+            margin-bottom: 5px;
+            letter-spacing: 0.3px;
+        }
+
+        .crypto-code {
+            font-size: 14px;
+            color: #666666;
+            font-weight: 500;
+        }
+
+        .crypto-network {
+            font-size: 12px;
+            color: #999999;
+            font-style: italic;
+        }
+
+        .crypto-address {
+            font-family: 'SF Mono', 'Monaco', 'Menlo', 'Courier New', monospace;
+            font-size: 12px;
+            color: #666666;
+            background: rgba(0,0,0,0.05);
+            padding: 8px 12px;
+            border-radius: 6px;
+            margin-top: 8px;
+            letter-spacing: 0.5px;
+            word-break: break-all;
+            overflow-wrap: break-word;
+            line-height: 1.4;
+            max-width: 100%;
+        }
+
+        .crypto-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-shrink: 0;
+            margin-left: 15px;
+        }
+
+        .action-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border: 2px solid #e6e6e6;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            color: #666666;
+            position: relative;
+        }
+
+        .action-icon:hover {
+            border-color: #272343;
+            background: linear-gradient(135deg, #272343 0%, #1A1A2E 100%);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(39, 35, 67, 0.2);
+        }
+
+        /* Copy Success Animation */
+        .action-icon.copied {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%) !important;
+            border-color: #28a745 !important;
+            color: white !important;
+            transform: scale(1.1) !important;
+        }
+
+        /* Tooltip */
+        .tooltip {
+            position: absolute;
+            bottom: -35px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: white;
+            padding: 6px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .tooltip::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-bottom: 5px solid #333;
+        }
+
+        .action-icon:hover .tooltip {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Success message */
+        .success-message {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+            z-index: 1001;
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        .success-message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Enhanced Footer */
+        .blackrock-footer {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-top: 2px solid #e6e6e6;
+            padding: 50px 0;
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .company-email {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: rgba(255,255,255,0.7);
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+        .email-label {
+            font-size: 12px;
+            color: #666666;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .email-address {
+            font-size: 18px;
+            color: #0066cc;
+            font-family: 'SF Mono', 'Monaco', 'Menlo', monospace;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .email-address:hover {
+            color: #004499;
+        }
+
+        .footer-text {
+            font-size: 14px;
+            color: #666666;
+            line-height: 1.8;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+                padding: 15px 20px;
+            }
+            
+            .logo-text {
+                font-size: 22px;
+            }
+            
+            .page-title {
+                font-size: 36px;
+            }
+            
+            .page-subtitle {
+                font-size: 14px;
+                padding: 0 10px;
+            }
+
+            .crypto-item {
+                padding: 20px 15px;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .crypto-item:hover {
+                transform: none;
+            }
+
+            .crypto-header {
+                padding: 20px 15px;
+            }
+            
+            .crypto-header::after {
+                left: 15px;
+                right: 15px;
+            }
+
+            .search-input {
+                padding: 14px 16px 14px 45px;
+                font-size: 16px;
+            }
+            
+            .crypto-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 16px;
+                margin-right: 0;
+                align-self: flex-start;
+            }
+            
+            .crypto-info {
+                width: 100%;
+                order: 2;
+            }
+            
+            .crypto-actions {
+                order: 3;
+                margin-left: 0;
+                align-self: flex-end;
+            }
+            
+            .crypto-address {
+                font-size: 11px;
+                padding: 10px;
+                letter-spacing: 0.3px;
+                line-height: 1.5;
+                margin-top: 10px;
+                border-radius: 8px;
+            }
+            
+            .action-icon {
+                width: 36px;
+                height: 36px;
+                font-size: 14px;
+            }
+            
+            .network-btn {
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+            
+            .company-email {
+                padding: 20px 15px;
+                margin: 0 10px 25px;
+            }
+            
+            .email-address {
+                font-size: 16px;
+                word-break: break-all;
+            }
+            
+            .footer-text {
+                font-size: 13px;
+                padding: 0 10px;
+            }
+
+            .success-message {
+                top: 10px;
+                right: 10px;
+                left: 10px;
+                width: auto;
+                text-align: center;
+            }
+        }
+
+        /* Extra small screens */
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .page-title {
+                font-size: 28px;
+                margin-bottom: 10px;
+            }
+            
+            .crypto-item {
+                padding: 15px 10px;
+                gap: 12px;
+            }
+            
+            .crypto-header {
+                padding: 15px 10px;
+            }
+            
+            .crypto-header::after {
+                left: 10px;
+                right: 10px;
+            }
+            
+            .crypto-address {
+                font-size: 15px;
+                padding: 8px;
+                letter-spacing: 1px;
+            }
+            
+            .crypto-name {
+                font-size: 16px;
+            }
+            
+            .crypto-code {
+                font-size: 13px;
+            }
+            
+            .crypto-network {
+                font-size: 11px;
+            }
+        }
+
+        /* Subtle animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .crypto-section {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .crypto-item {
+            animation: fadeInUp 0.4s ease-out;
+        }
+
+        .crypto-item:nth-child(1) { animation-delay: 0.1s; }
+        .crypto-item:nth-child(2) { animation-delay: 0.2s; }
+    </style>
+</head>
+<body>
+    <!-- Success Message -->
+    <div id="successMessage" class="success-message">
+        Address copied to clipboard!
+    </div>
+
+    <!-- BlackRock Official Header -->
+    <header class="blackrock-header">
+        <div class="header-content">
+            <div class="blackrock-logo">
+                <div class="logo-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                        <circle cx="12" cy="12" r="8" fill="white"/>
+                    </svg>
+                </div>
+                <div class="logo-text">BlackRock</div>
+            </div>
+            <a href="index.html" class="back-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+                </svg>
+                Back to Portfolio
+            </a>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1 class="page-title">Crypto Deposit</h1>
+            <p class="page-subtitle">Select a cryptocurrency to deposit into your BlackRock fund portfolio</p>
+        </div>
+
+        <!-- Search Section -->
+        <div class="search-section">
+            <div class="search-container">
+                <div class="search-icon">🔍</div>
+                <input type="text" class="search-input" placeholder="Search cryptocurrencies..." id="searchInput">
+            </div>
+        </div>
+
+        <!-- Network Selector -->
+        <div class="network-selector">
+            <button class="network-btn">
+                <div class="network-icon">₿</div>
+                <span>Bitcoin Network</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M7 10l5 5 5-5z"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Available Cryptocurrencies -->
+        <div class="crypto-section">
+            <div class="crypto-header">
+                <div class="section-title">Available Cryptocurrencies</div>
+                <div class="section-subtitle">Select your preferred cryptocurrency for deposit</div>
+            </div>
+            
+            <div class="crypto-list">
+                <!-- Bitcoin -->
+                <div class="crypto-item" onclick="selectCrypto('BTC')">
+                    <div class="crypto-icon btc-icon">₿</div>
+                    <div class="crypto-info">
+                        <div class="crypto-name">Bitcoin</div>
+                        <div class="crypto-code">BTC</div>
+                        <div class="crypto-network">Bitcoin Network</div>
+                        <div class="crypto-address">bc1q0vtcw**v0l2ftzhw</div>
+                    </div>
+                    <div class="crypto-actions">
+                        <div class="action-icon copy-btn" data-address="bc1q0vtcw4rfl6cy07k4c590hm4ryf0uzv0l2ftzhw">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M16 1H4C2.9 1 2 1.9 2 3v14h2V3h12V1zm3 4H8C6.9 5 6 5.9 6 7v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+                            </svg>
+                            <div class="tooltip">Copy Address</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bitcoin Cash -->
+                <div class="crypto-item" onclick="selectCrypto('BCH')">
+                    <div class="crypto-icon bch-icon">₿</div>
+                    <div class="crypto-info">
+                        <div class="crypto-name">Bitcoin Cash</div>
+                        <div class="crypto-code">BCH</div>
+                        <div class="crypto-network">Bitcoin Cash Network</div>
+                        <div class="crypto-address">qrrmk3uy8**ymrn3gdmw</div>
+                    </div>
+                    <div class="crypto-actions">
+                        <div class="action-icon copy-btn" data-address="qrrmk3uy8let9rt3cm8cmh28wtun38gwlymrn3gdmw">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M16 1H4C2.9 1 2 1.9 2 3v14h2V3h12V1zm3 4H8C6.9 5 6 5.9 6 7v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+                            </svg>
+                            <div class="tooltip">Copy Address</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BlackRock Footer -->
+    <footer class="blackrock-footer">
+        <div class="footer-content">
+            <div class="company-email">
+                <div class="email-label">Support Email</div>
+                <a href="mailto:blackrockstock@outlook.com" class="email-address">support@blackrock.com</a>
+            </div>
+            <div class="footer-text">
+                Secure cryptocurrency deposits powered by BlackRock's institutional-grade infrastructure.<br>
+                All transactions are monitored and protected by advanced security protocols.<br>
+                © 2025 BlackRock, Inc. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Enhanced copy functionality
+        function copyToClipboard(text) {
+            // Try modern clipboard API first
+            if (navigator.clipboard && window.isSecureContext) {
+                return navigator.clipboard.writeText(text);
+            } else {
+                // Fallback for older browsers or non-HTTPS contexts
+                return new Promise((resolve, reject) => {
+                    const textArea = document.createElement('textarea');
+                    textArea.value = text;
+                    textArea.style.position = 'fixed';
+                    textArea.style.left = '-999999px';
+                    textArea.style.top = '-999999px';
+                    document.body.appendChild(textArea);
+                    textArea.focus();
+                    textArea.select();
+                    
+                    try {
+                        const successful = document.execCommand('copy');
+                        document.body.removeChild(textArea);
+                        if (successful) {
+                            resolve();
+                        } else {
+                            reject(new Error('Failed to copy'));
+                        }
+                    } catch (err) {
+                        document.body.removeChild(textArea);
+                        reject(err);
+                    }
+                });
+            }
+        }
+
+        function showSuccessMessage() {
+            const successMessage = document.getElementById('successMessage');
+            successMessage.classList.add('show');
+            
+            setTimeout(() => {
+                successMessage.classList.remove('show');
+            }, 3000);
+        }
+
+        function selectCrypto(cryptoCode) {
+            const cryptoItems = document.querySelectorAll('.crypto-item');
+            cryptoItems.forEach(item => {
+                item.style.background = 'transparent';
+                item.style.border = 'none';
+            });
+            
+            event.currentTarget.style.background = 'linear-gradient(135deg, #F0F9F9 0%, #F5FBFB 100%)';
+            event.currentTarget.style.border = '2px solid #BAE8E8';
+            
+            console.log('Selected cryptocurrency:', cryptoCode);
+        }
+
+        // Search functionality
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const cryptoItems = document.querySelectorAll('.crypto-item');
+            
+            cryptoItems.forEach(item => {
+                const cryptoName = item.querySelector('.crypto-name').textContent.toLowerCase();
+                const cryptoCode = item.querySelector('.crypto-code').textContent.toLowerCase();
+                
+                if (cryptoName.includes(searchTerm) || cryptoCode.includes(searchTerm)) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+
+        // Enhanced copy functionality with better visual feedback
+        document.addEventListener('DOMContentLoaded', function() {
+            const copyButtons = document.querySelectorAll('.copy-btn');
+            
+            copyButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.stopPropagation(); // Prevent crypto item selection
+                    
+                    const address = this.getAttribute('data-address');
+                    const tooltip = this.querySelector('.tooltip');
+                    const originalTooltipText = tooltip.textContent;
+                    
+                    // Add loading state
+                    this.classList.add('copying');
+                    tooltip.textContent = 'Copying...';
+                    
+                    copyToClipboard(address)
+                        .then(() => {
+                            // Success feedback
+                            this.classList.remove('copying');
+                            this.classList.add('copied');
+                            tooltip.textContent = 'Copied!';
+                            showSuccessMessage();
+                            
+                            // Reset after 2 seconds
+                            setTimeout(() => {
+                                this.classList.remove('copied');
+                                tooltip.textContent = originalTooltipText;
+                            }, 2000);
+                        })
+                        .catch(err => {
+                            // Error feedback
+                            this.classList.remove('copying');
+                            tooltip.textContent = 'Failed to copy';
+                            console.error('Failed to copy address:', err);
+                            
+                            // Reset after 2 seconds
+                            setTimeout(() => {
+                                tooltip.textContent = originalTooltipText;
+                            }, 2000);
+                        });
+                });
+            });
+        });
+
+        // Prevent accidental text selection when clicking copy button
+        document.querySelectorAll('.crypto-address').forEach(address => {
+            address.addEventListener('selectstart', function(e) {
+                // Allow text selection but don't bubble up to parent
+                e.stopPropagation();
+            });
+        });
+    </script>
+</body>
+</html>
